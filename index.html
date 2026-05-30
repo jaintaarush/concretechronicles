@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Great Indian Upgrade — Pitch Deck</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --blue: #6FA8DC;
+  --blue-dark: #4A7FBA;
+  --blue-deep: #2B5A8C;
+  --navy: #1A2744;
+  --bg: #FAFBFD;
+  --card: #FFFFFF;
+  --card-alt: #F3F6FA;
+  --text: #1A2744;
+  --text-muted: #5A6B82;
+  --border: #E2E8F0;
+  --accent: #3B82C4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: 'Outfit', sans-serif;
+  color: var(--text);
+}
+
+.deck { width: 100vw; height: 100vh; position: relative; }
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 50px 70px 70px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* City skyline decoration — bottom of every slide */
+.skyline {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 80px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.06;
+}
+
+/* Animated floating elements */
+.float-dot {
+  position: absolute;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  opacity: 0.12;
+  animation: floatUp 8s ease-in-out infinite;
+}
+@keyframes floatUp {
+  0%, 100% { transform: translateY(0); opacity: 0.08; }
+  50% { transform: translateY(-30px); opacity: 0.18; }
+}
+
+/* Top bar */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--blue), var(--blue-dark), var(--blue));
+  z-index: 100;
+}
+
+/* Nav */
+.nav {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+  z-index: 200;
+}
+.nav-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--border);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.nav-dot.active {
+  background: var(--blue);
+  transform: scale(1.4);
+}
+.slide-counter {
+  position: fixed;
+  bottom: 26px;
+  right: 60px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  z-index: 200;
+}
+.key-hint {
+  position: fixed;
+  bottom: 26px;
+  left: 60px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: #C0C8D4;
+  letter-spacing: 1px;
+  z-index: 200;
+}
+
+/* Stagger animation */
+.slide.active .anim {
+  animation: fadeUp 0.45s ease forwards;
+  opacity: 0;
+}
+.slide.active .anim:nth-child(1) { animation-delay: 0.08s; }
+.slide.active .anim:nth-child(2) { animation-delay: 0.16s; }
+.slide.active .anim:nth-child(3) { animation-delay: 0.24s; }
+.slide.active .anim:nth-child(4) { animation-delay: 0.32s; }
+.slide.active .anim:nth-child(5) { animation-delay: 0.40s; }
+.slide.active .anim:nth-child(6) { animation-delay: 0.48s; }
+.slide.active .anim:nth-child(7) { animation-delay: 0.56s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Typography */
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 12px;
+}
+.title-xl {
+  font-size: 62px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -2px;
+  color: var(--text);
+}
+.title-lg {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -1px;
+}
+.blue { color: var(--blue); }
+.blue-dark { color: var(--blue-dark); }
+
+.body-text {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--text-muted);
+  max-width: 680px;
+}
+
+.divider {
+  width: 50px;
+  height: 3px;
+  background: var(--blue);
+  margin: 18px 0;
+  border-radius: 2px;
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 24px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.card-accent {
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: var(--blue);
+  border-radius: 10px 0 0 10px;
+}
+
+.card-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+.card-body {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+.card-body strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Grids */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; }
+
+/* City slide */
+.city-header { margin-bottom: 6px; }
+.city-ep {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--blue);
+  font-weight: 600;
+}
+.city-name {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1;
+  color: var(--text);
+}
+.city-subtitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.city-question {
+  font-size: 18px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--blue-deep);
+  margin-bottom: 18px;
+  padding-left: 16px;
+  border-left: 3px solid var(--blue);
+  line-height: 1.5;
+}
+
+/* Pill */
+.pill {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--blue-dark);
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+
+/* Logo block */
+.logo-block {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+.logo-img { height: 60px; width: auto; }
+
+/* Ask slide */
+.ask-item {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+.ask-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--blue);
+  opacity: 0.35;
+  min-width: 44px;
+}
+.ask-content h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.ask-content p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Episode structure compact */
+.act-flow {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.act-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  background: var(--card-alt);
+  border-radius: 4px;
+  color: var(--blue-dark);
+  font-weight: 600;
+}
+.act-arrow {
+  color: var(--border);
+  font-size: 11px;
+  align-self: center;
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"></div>
+
+<div class="deck" id="deck">
+
+<!-- ==================== SLIDE 1: GYANN GLOBE ==================== -->
+<div class="slide active" data-slide="0">
+  <!-- Floating city dots -->
+  <div class="float-dot" style="top:15%;right:12%;animation-delay:0s;"></div>
+  <div class="float-dot" style="top:35%;right:8%;animation-delay:2s;"></div>
+  <div class="float-dot" style="top:60%;right:18%;animation-delay:4s;"></div>
+  <div class="float-dot" style="bottom:20%;left:80%;animation-delay:1s;width:8px;height:8px;"></div>
+
+  <svg class="skyline" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,80 L0,50 L40,50 L40,30 L55,30 L55,50 L80,50 L80,20 L100,20 L100,50 L120,50 L120,35 L140,35 L140,50 L180,50 L180,15 L195,15 L195,10 L210,10 L210,50 L240,50 L240,40 L260,40 L260,50 L300,50 L300,25 L320,25 L320,50 L360,50 L360,45 L380,45 L380,50 L420,50 L420,18 L435,18 L435,12 L450,12 L450,50 L500,50 L500,35 L520,35 L520,50 L560,50 L560,28 L580,28 L580,50 L620,50 L620,42 L640,42 L640,50 L700,50 L700,22 L715,22 L715,8 L730,8 L730,50 L780,50 L780,38 L800,38 L800,50 L840,50 L840,30 L860,30 L860,50 L900,50 L900,45 L920,45 L920,50 L960,50 L960,20 L975,20 L975,15 L990,15 L990,50 L1040,50 L1040,35 L1060,35 L1060,50 L1100,50 L1100,25 L1120,25 L1120,50 L1160,50 L1160,40 L1180,40 L1180,50 L1220,50 L1220,18 L1240,18 L1240,50 L1300,50 L1300,32 L1320,32 L1320,50 L1360,50 L1360,42 L1380,42 L1380,50 L1440,50 L1440,80 Z" fill="#6FA8DC"/></svg>
+
+  <div class="anim logo-block">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKMAAACjCAYAAADmbK6AAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAD39SURBVHhe7X0JmB1Hda4DIYQtrAYC5AFhhwQwJCF5CbEhYUlCcCAYE8gDkrBlccJqkxAyVq93ZiTLMsag4ERAgu25t6v63jujkXcZ8EoMAZ4dG0MewVg2XpAtWdLM7arqft+p9XTdvqORNJJtvj7fV1/f211dy6m/Tp1zqrrqqKNaaqmlllpqqaWWWmqppZZaaqmlllpqqaWWWmqppZZaaqmlllpqqaWWVkmfuqh8/PR8+ZyUjF6S9stjouHoZUF/zzFBb3RM3Bu9eGp79bMm7uZrq4fMzi09M8z2PX3DfPnUDfN7n9ohe58GAf6bK9zHz3CI5tR9FU+94/+P5vc+taqO+ql6SVv6iaN48KMnTfeX35jmLEkoz+NcfD2i/IcR4XdHlN0LIaRsV0j4rmQodqZ99sXpy8tHwbvd66qfSXOWdubFzTHlN0aE/1dE+Q0RZTfIK+E3hoTdGFJ2AwR5P4f77MaIFDeqOEz9z9iNIYE01LMQnmfwm92Y9MsbYsq+uPmi6tF++e93BD100+Luo88YlM/cMCifDT0behR+nhL26jgbvb1DR29N5kYnzlB+QkxHb+30Rm+doaMT4t7orSnlJ0CA33Fvn3wG/801tfFG+vc+GU/F5/Jq4si8yN5fr5f0/kHdbvUzKVn+g2TAPheRYkdEhZjZVlXrL6yq6cWqSuerKoEwrKp4qK4QOlurKsrLqrOw/AKT1nS/fErS5xduvFS921moqnRBxYXf8moCfra1qtKtVTUN/xvimXsQ35Qp7N17XL0m9zFtmCsfltDl58Z09KdJzk6PaLE1zMVVUS6uiwj/fkTFD0LKf9iZF9+NKDuj260e/KkLy6fEObv9jMuqavZ8HYD551fVerhuU//xM/Mc/58Yzq+qGRzv/KracEFVdYbi3jRn9xsGTm3e8fBkwN8VEnZ5Mqiq9RdowPWrKupXVZiXNgDo1G8hA/yHuCFhLO4vvxCnu2mx/LkkL/pQ7yhXgJXv07KKqLriNNVVVCFVact4KG8Zxz4TqmykrKLe8u/hfO8zAt0lzIp/SvrisoiyvcBM6D0GCLL3oN4EvTwkfG+6tfzlqap6UJIXH+zMlwKehcB8YJptBPdfPuuX9pkMuWooxeimoJipGKrSAwafdlFVxWTpJL8u9wUFg+U3JEPxlXRYVTOLpt66wTUgFAgQCM1vCYxSSsmQ8lFAnWQ0lC7c89goFwOQsJKHBoQ4YD7RsgoM4Ey+CJQSjDIovgdEVEG2/Pt+vkeMut3ug9dlS6+Lct6LB+Iu6MkAunigerMEkWUeBoTqxUHGd3fy8n+b9GJa/l1nKIQU+briNvi9039umYR+m4YiQt3XzAuIKOEKHSXsLf11vVZHlmazfU9PB8W/Jn3BprfpziUbXoNNNXqJeWilIQYjFaUEI2GNYASa7pePCikfwuggO7B83+Tjg1GlGWkw1sqgwW/ekx2HlhWoFn6eR4Sm++xVMeUDqBT0NjlEIODZwiKg4N+g86zL+O4wLywYgRJSfDAditIBsi7Z9hdqDNWMMwCtxaOlLHfc5/cZGNP+8ps6Q/Fd6BTQgTHfTIPL8hpgonrhYOqkJePyJDACbZi753Ex5VthtFKjhHxXAs3nTxNP8T1T1lgLnSRjR1Yynj6490kJZWfEuViavQD3ZNRTPOCpCtiKywBgDInYNTMsf8PPI8n5BzvzSkI6KSHKJlA1BhjG4WriN7wHZZENQo48GN+3+dqHxLT4p2RecBhJFPjGeaeClkJj9+X/Uups+j0F6OZhGtPHF+55bJLzBdkJtIT0eSQlobyn9FGlGjne1sqi9dmIsCMnGUEnSAbl/7U9GRhI9NBHgTFQSKxjIL0GgQCuEoyU7+osuGEaU9rnH+oMywp0KJsuarB6o2iG+cF2ENOgLh78l/U4wmCEoTKm7AugTyseuBEEXxUIAWiqzDie5aPjSwnXlXRGnzbMlY+LSbEVjEMlKHQ+XjkaO4HXDgYLRwSMYPEmeXFK3OdLoNdoSTXOSHvfgHC8V5u4BozxoPhNPz9DMSk+lM4LYVUAvzFw2n7PrjFuHKxwT+pOWfE3fr6Hizbm1WOirJiXVq3Us5zuFWjL1IKMijKgvNbBbSAwSqB7SDJGlC93aLlfMAKdtVA9NiZ8XvJB630OgFZXrPMctbfkJVz16Bgdbp1x83DHw5Oc/fM0WMFgdFChLCcPjIER6xaUqOANQbkh+K6OpzP6FFL+YcjXABKnWQcXGupsA2olHz9zjV1Bx0ooPyJgBPdKSnlu3Cv1jisawKjqEOTAVw+M5j2v3lJCkZV1Rp863Z2PDilfkFa2NWpwcHnjzu/KosEovR2HUTJKZZcUfSio6cmBYRQAUjc4/FdgRADVuoypHJJIUllWOiPf5RswTZTm/CPpsBRjwxpmEgaa/q+ubqgz+o9JA3TGiB5+yTi15fs/GxF2DujYqsENnzC/gKce2GTgSgWydUQSC70P/I8GICwmW9OTKP3SPY+NCJ+X/NC6veOfC7jju6D9jFRUab88PGDsXFQ9OqaFVHJxTwYwKteIAZtq4CAvy4BwZWRgCaYZZiuiASldO0TsShoMmCaKM/6RznxZGkD6eTjdCumF8jn8rw/T5h3ZyY4AGEPCIjBU7NA81nkVb11nclIdN74qu2kHNRKZ9+A36IzRKgyYJgLJHeV6yPYkpOGZFS46X1MHA+CEsjf46R4yTffvfFRERsQWTBopXi9GvceAwjU03PN0Dfw8L+X0UUDAz7h/yWgozPnJZuoLM0t6/20eHhgNcOsAlZ1GGTDFYXV6x2T5Lek8H+nOZyWc6RC2Q3kNrsrsOnIT3y3/9bvSv5uDznjgYARKaPn4iDTotKgN8X9TBhM3GRwGMIZk9CklERETjCSCAMOJZoTsHahgPtNqvQpVCCSc7/ReDQWUfwxmaiQgZXp1SWnKbBmnO8Y4I9XsUJzzwwbGkC49K6LsZpjjrfHG8MeWD5Ub81nG8fRFP6CRR0pGacAcHBiBQIeMc6GG7AZAjgUzTMu2YH/op3dIFNPiLzsLxlxHOgkRJRgu+J5ioB1q9LChfrseXpeQJphhurOwesloKCDFKVJCopmaWkNaRtnyjOUPAcCYHiYwTk1VD4qyoguqgNKzQceGfJ06YfRnCz5TdsM3+d8ZKvXy4/sqrjZginiuPjd9oCRthZwvOoFkymLKZ1QFXVY925ZmawjGiBa/FlF+d81QMIxEQMT6TkBKBTzspzIM1Yy20hExVUpGIlZlwDRRlCEJqRX/Wn4oXyw9XDw1Z364JGPUG52QDlVDmelHMPjMjJDhLeaZLBfin7pXH8r9OPi3loyj1bp2VqIU3D602ConNtTcc4nzqntTFF7WbJievaB8RET5FdLEN4yo9wZZGAsoyywUDADRu+r/+JSenO4DyXiAwzQmadRoHbKWty6v0Q1to6E6wP3DBUbpLsnYt8AdZvikQt1Nosok77tyofIbFcg6wPFze3VSy/kZD36YxgRWdtwXcupQuW9wXVwwrp01s6ZDWnxcGSwGfO6KG1r6vnCjIubZ/x4wVHDTgXBVRsihgREoIfyjZi67Vh5dDmnc1MrjAHK4dMaEFH/bgWk+mRdSJcZ4Yso5DlIV0GhTq4MDp3rmhmmwptcKjEDrh7ufADqk5JVxjCMgynw1GKdpeeiScTpbfk5E2F3SwtXgw9LPMswOzWbeUt4fA2YtjDWEdgNIVQDAeHDDNKawV0hAQpq1/GRdVLnxfaPzSMlIi7/z0zsUiud2Hw0rqmGpXK3hMC8tb5w+jSV4TZobX24tHXTPqE0wHSj9jLyI+7sPSWf0aWrxrp8zOqR1jCNXlJGayWANwJjQ4nMyI1NRD5Dqt25UwxDEyBpDfQCitHBcpTPy3XE2eTrwQAgkZDJQc9m2jLZhzRDnpAncV8bF2oIxosUHzOIHG1AHsLzUZXTANGDVnRt1JBsfB7UeQL+n20IanXw0dYgGTBOB2ycmxqiRggTVT4Oxz97ov3dAFPX3/krah+8nVAZGMVUNapiGFG/LRK/HIhDWXCmoQey9XBy0a2clAkBOwwJdY4DZhjbl0RJSl2mtwbh5c/WQIBtdA64cZfCZ+jtQuVkgN33qeIVni8x7GKi4Tg7MSoAoybjSesZDpfRL1WOTPh86QOoy9NUQPn3IYKSjz8KiWM00bRnXK+4qXQdYjSGezmjcFgYUJp6phNMZD32YxpT0io8mfaMGoMZDwZQFPltIablmYEx6S68NCRNm0YHJa5wHE0CF3/H4r37rqToUXB5CGXK5WDMDpommwO2TFXou25RZScZ0UB7vx181zQ6WnhkS9mPZcD7jGhoRM1I+l4Dcn+FSbwhY8g7/lUtGrLhq52BJWtkLTkI2l0U7vSlfMzDGdLTZqju6s/qd2w6ptXvef7zoxOe5H1Cbad/wAS2UOBiSbh9t1EggWmuavcmPu2qK8uKTUr8xnwfoYRoqGfuVnhQswzSTZUMj5daPr+8rpzfffTjACBTn/GRw+0gdcqwcqkOsJRhnL7j3iTEVN8lveBAYnVRzfMJ8GOONGnKVTw9LSm2kqHQMf+1Vgldau3KYPnQ/4/5Iz9QsgAfGfGaS5uyP/Xirotkvlo8IKf+a6snOSgZdxzEL6y9WEure65hlGWv+W+tVuyDQM/OuBGN2+MAIlOTlR9OBkD5N1NjaeSvkML1WYJwZstd25Ajj1AOfT5ZfGGSe1DMGpBQMeqLBCAoLQi8t035rMR14IDQ1Vz4uggW6FygwJkN+oh9nVZT2i99OBiW3viNbqXqlUSMaZsHsi3XtWCba4Ror4ePpmLwAjE3fwKw1hVlxcjoo5SohLKGMZIRPHPx3DoZiMpqR7hyk1zVJRvPb/reAbLCadVvU7tWe1wGtrenDPkxjmpKfwfKF0y+VU6vv9p+viuJ8lICINUO01P2QJLTBG0o0k9ziCHTPPFfvTUhLDzkSjATAuHbW9CSCIRum5swnDLKcegZmrcAYUnaVXBCh04Z56NpoYHjTwE+fT8a9o+IrMNo1jV5aGOxaZ1w6kmAEWj+snpD0iw/P0PJZ/rP90tRU9dNxn33d7EDgKiiZMNGJjS1mA0jrNlHz1W49o4unf6vpOdNYeqHE7nhQHrZhGlNAi49Jt4+0OBUopdOb8A/5cQ+UQjAEKf+RNJh0/RQ/kZREVz+M3feGcRPHT6f2Hrwjnd5iOUA7StzvaWahemmUi3uNLlVjoJ0PNZLMDdt2yPDcNopxZqElYpLuuWMSAuuM2ZEBI1AIjnG02methuk0Z38YUs79z01rV3TfAAg/szx0OqP6jYZpn4fuvnoHNk4AnfFIS8ZDoukBfx8A0S0Tc0qzk2S6ou6ZXqmDVigrBsJvNamP/JTqilaoGAZqcB5pyWgoIvyUzlCtGJdLyPqHLhnhw7HaVBkGnqm/dmhjYJkOroHoOrkFZh10jofYkHGAlWAkR86AWRNKc7bptIu1hVkfUuuO64bVNioe6pXe0F1L02OkjKOvR8qAaaKIFKfAcA1Kd5TzU/znB0phxj694SLsBDb1r08ijPPRuHDQaOTxyQAa32uKB0EulHgggRGmrPDCSRmQ9LL+QrxPDQasie/+N+uYRip47+OFEkHGDuizg7WkOOMnr9/GdyWEv8N/diA0tb366ZDwoZmRkDzxO+FKgERX91yNPO7qpSelKTIQdZy1XkJ22GmmWz05hlUlC1qRx0wwFUfDqWUCto71MK3i4iEDMbc2ROGZEPVbD9O7joQ1PYmm/m35hbBrmn//QKjTrR4dUX41GIPyY7WaCuOuFlAN/LJ8syOKS8O+h9rJDe31Z3oJ2VI8rJ7vl/N+SdBrIsL3qoK7ChpgWSe1qawZJiy46hP89pkHaJu2SUOlX4KLAn4bA2YtF0rcFzSzUD05yPj3ZH0UfxzANK980GDguU7qARVNG9q2MO8joOJ2UDbAA8iAiXvFK0Eqql3C6qBTK6Mb/IOKOU6/0T5JDDbMHKULyeAY7PkhlUULH/E/sMGY5kvPCKm4Qy38cPVzHdAB1PHTurvQZIK7r3iGZrF8Hms+m/dCCp8Iq+1N1npx7WGlmQE/AZbDG33QMg+B0jHNBbOEX69lq0tH2wB2qg0ZNeNpwXtmbvq+MGDWkpKt5XMjKpZN57YgrPHOAxKSejXJiPhj3qm1T+2eBKybCdPTgQ8oyTgzLN9v9MUxkPhMs4zV7h/LwLrVXfvtgbSR2fbrwAc+GEE/iyhXy8ZwfS1InOTzgWVA1/jcH9o9l1uT4FCql3gA6YxD/nEzTGOmqVD3M9aCGToMExsko7oPmxUhsGKGons/UWDMuah9H4IACZs0Gec15mEj/9SQ7M1iWT9vjX+O3044AE9XcnpPbyufNzPPPxnnIkoIWxcScSpcE8qnYsJOTXNxakzEqSlhp8L/OGenJj22TsbRIYY4eSWfq3tiXdSD++zUhBZTSb+YSqkI0r4IEspeW1XV5FMQkj6fktOA6GsvxxzJsDFXjWSw3PlKMccwQr03Ht9nGM7HBLmJ1E+AAQMN7ySjAqScl5YB6YMaUEZP9KSg1K/tO6YtTNyavxJJSOyn1KrPJNcO7CQX5+wc2GgebxQvN/Sa17/xxvNms3kc8Abz/mbzOr4JaiNWcc/6bAUpneQitGBEQ4kxTFxlMejcSpy6ta2NGcQgyyTduydJWuX0Zod1CdmRoPWgM+Z8pCxZI6l03R3YrNTEbhvY1KkmIRUI9cSBBWLdeW75Wn8P/is/I2s0YOAYjojyC91+4UpVM1/2mU3s5ScE1sc8Hsf8rgcoh/svy5YrsMa0ONYvi6VkIEJjwFimaECar8ywNHO9GoEJDQ2OIdqNoQHrGI6VbOf2sHPTE8A4Ndz9BDiJICVLr5ZXHeJs6VVxX4eMvUregy2d4X62JP/X4tp7lb0vt4Du63ezpVdND9nvzC4UrwAHtl+O/dFpC9UvRjnfpYwHBDwEFscLxQPFW2+q1PDNBCUg7HOTztg7st0UqLXOuIyP3jAEYAwJX1QfixkbQAsZ1N61tpe/Ia7e0MuUQ21rY9OANgbsqO0SubwC2MFjEuflK/2yWILxHBswlnEYLFaCIR3SLyRiknzWFE+nifLRw8rKYISFv0mfn99ZKPfCiQgRFXsiyveEhO8JM743gCv8z/heuAZwJXwP3I8gQHwbh8lnERF7YHEIpCPTMleZhtg3s7XcFVH+935Z9kcdUj4tpHwH3h0N80h3XMdfAwLTqRGfUDtYF5sDr2sr44M0Hd0AeKUZGCkZ+2Kr2uwVpYPytZMZCPBwT+4Rqcvgyo3aVV/14uxSbcSlhv8Vwdjp8ykY0+1mPShz9XF+HVQOXKoHYB0G95ZaGBuajSh3DSD9crALWcM2yp1B+aKQ8J3TsJBBH75jA/wfuP9yI1G96AOCvWfi+u823R9WFcwtRxm/ZOq66mf88qxE8WJ5dEj59dDBa4BBo4D6lEPriQiAqjF9XiFp5YHbgRX/1gsw7Erv5g+yAIywO4T9jNa46nReFoS2rXUdiDRI7TOZJ76aTcBwvQmXbQ58XXGYjmjxMQxGj4El6DFYyYYA38PYXm17t2WGneS3Pb6mZLvCY+YCcCZJxg1bR78cEPEj+VG+KWONSXWGyN8NHcMweAwAptyIiXIHiKy4cNNi+VC/PCvRhivLh0VUXOoa2ZSvbqQ4XVGDx4LTgVbVwYHLGI3w2211Uq+v4w3aUWJh/BsYCcZcD9OojI5XTkraepj7mKceH035XIA0Vg3G0Z/LYRpJRlwA3xhRmSpwuoY0TMUFVEvLbA/SBYMriHm/MlDQSR9knTYoXxQRcZv8uAlVvsaMBilRLzOOU2eojYM6lgQj5RduQQdBrobAdRFR8SX4DgQf4qMbRs1UmQ6h+WaeG1AqnqFObt5B9zSP61eVpt3JTM/ANPoZlQGDJGOtPKhzYEGky2H3lTS805LeYgKBWHYa+R2VttIH7DV+WSzB7qJgwlvXjgaPa1Q0TFt9RTHFNiTSY0yDu2fonmWyq4iplJ4OnAxG6sCI03duEwMoL3+Uh2Xg2FBoJK5jIoAxoPySg1k4EVERwzBvdvStNTYCqOaNVnVQI9qyOt7X0/Hi1fTI+jCtZmDGJSOczxhTsVCTjHZhBxIsRqUwnUA9V8KkduyG46krq9vNFgwYKfSGbPIRbtPD8mWxPu4MN6SrmNe4lhk1hlqG2B6vLXHMKHiGN4my4NiPZNy0WL4w1JLRvasqrADulbFejlr+jnGucV1ncY0swUj4pVPDHQ/3y7M/Smn556qszlLF0kTxzvAGSRPckLYeSELpZ7VOjcADw7jcqk6/v9KWeHA4ppSMZqmbSRO1jeGRSQ9bzBgXmP8YGxLcdh8mre+vtLUyfDQTEn6n7EWWAfDbc9XYZ+P3DPNcpQwQ6msbXUN47xsDJhONTu+NF5YvCKm4VTawXn5m81Np1vUnb2rTLAq2z2rlRwBHdTsUMMLBSkEm9thdLEww/KlJMsw/1NBOh0XfR+t3Uf1rwaUl+aENmKV4uNw4TIegM5qdIEz9TR5NI5gql/tv8kTvqvrVnyuDTUnGYG7v5C1PNpxfPi6mXH6MpRJAhUOJ48ZtCjWGqwrVFkeoipjrOCDk4toJknFWSkauJaOUNh746mk1ldfWx/vt/mspoP/D8HWwwzTsgR5S/l25xw4eRWwDNTW2kZCufLaMqFzqfZ/X6n112oSJo7wJk1btWD+jD0YfXF6+Fmx4pg2Nkq5sZvg3I0BVwXfkK0rGE+CAISoydQxEQ8W9RlWSxFUaFxhfFZNkQfRMTlnFNeabq8p3pSVks4vLNTAqBrj3nc6nymcZh/KqldcDq4rrwABXkIwR4ds3D6sDloxAEeVd371j0h8rjyyTJ3FqdcTSEIHWS2vsXb2ecRIYA8q31a1pV6ZaOrgcNm899YjeqfHUBNvmCoz73UA06YtYHrGLElIMcpna8/dsHCdJVAGb56Rtb8JpNhTaSsaGLfHwMG2/6/bz0UNTjTm4Y+lhD9+3wZQJ9WxtwHwZdvD1y7MairPiL2GqLdBbDtvGto2LpZgrg7tnJIope7Pk9PVynNZKS8jAfyqd3tDpTDq1dMf4a9NXXgHzzBNiWGd08RUY4UB2soI1DZTm/O1xLko5n4obBRXEFkreNxKPWzcCDrgy7jmSprbgMsg0pM44YZgGMAZGZ8TMQSBS0lEBtVZe81uWwRkUY3Uy9/X78rOBjH/1zO7tj/TLsxoKyJ6XRDnfA4ah+/TAKfaGFxI85rcBlnle45PSJzXP3PvyuQOjbbv9nJDV7V4n/Yx4m+xafqaNvfyVIWV4Z4bn+khZA6TZNxIMGJhQ6BWv8MtSI9ipNsiKuxPjOjHAQsDBwWSG47iKaAlkprBMWqpQ2sx3DJVL820vbt5G+dPYgPEYboItq/2trE9cfstU774pt5VgVEgwhoR/ZapbHRQYF28qH7ouKy6BjQGkAq94UgcTlnaGZ7Uyubq4dxyPfUBaQOn0VvrsAMAYUV63pmV+plMa8BmeOZ6qvNUzXU7rwnJ1VG4dMyWoFuLwEcym+WWpkXLU8qvN+SQyAwhq6sd9Nuka3y2ggP/InWCYouLW/Wz6nutBqCFWcu1sXFh+QUC5BaNcE2jSqm28XgeljYPyMmVQYMQSRTWA8ouVcinVoeiMQPAJrNqlw1jVqKHtaREmmOdexzEuHSQVne9O/8eHG6F6rAhG4/S2c9PqPcMHK+3wVQWZl3TRWR5j3taD2TxMbhBB+P+E5+77Bb8sYxQTFimRjQBpdBVIGEkQwyT5DBXUNay6Zy1Jy2wT1wMjsUdvNIMRJKM2YBxjTBo6bXzchknblEdfDdBMWd3wYsqoTy2FQy2Va+eiqS0HNgODaWZx6VkhYTtB6pszUqS0MPww+Vqg1Wc27DNcT3vVvJMb/JvTVtF94I8CY+NeO8qaFov2BAbTNjI/l4drJ3UfVuGoPOuLN6yAgDMkYaUOUUc8r9OOf6mbUr59Vd6JaVocmwwEt3qX8eepQriMx6Wk68mmYPodpegi4Jj4/nv6iN9gwgwM1hltY+n37RUDETHSPHfvufLU36lLcXWoJe+tuDJ5FRTl7PPqUHVTVwQmzDfEC8dHj7fmvnTjNLxn+araAMCo/IzN04HSz2isaRmckJHv25GjLh3xPctb26nc1ttwX58tKReexJR9zi9HI8Eh3CFlX28696XWcIgxuJFVYVDjwsf8RgfSDJJXy7D6+9pB27hzbc2aBh8lyt80lp+eKX/NDYWnu+B/v15P3KBy1Q5hZ/llOVCC7VriAd9nPkMY0/9Q+VRA0t/ckxITSUhcR5sOCroOaglZ8y5kU6Az9rmamzag0YCy/MVtLdNEggbx2z5DLihTLjXjphfWkgM41gS+W7CnferEHJhQQL0GdinTUsUCT1bOxvMZpUHrAUj6GSccSgR+xsD6GcenFGtlawiK2fXy1cplQIh+g6srosUBr2dsooioc6VN47j8POkyoUxWRxwDrxkmXcPj9/R6xr3T/fJ5fpnw4lqbf00aGj659nLSzzzTZTedW/6Ghb24I9lDSu9N58uX+OWYSBsGS8+OMiZPOsCNZiSaKaS9Zwvkhjc1NGMm6nfskONLBnWVrh3afN60dHrnyIDR77j8Vb6OgbjcaLizTMXMHi+XXiEt4j57i1+Wg6HpfN8r4z4vlEGBTpColU0BoV4m98zyy5ZdA8Pjh4unTzugfF+cTZoOFPVhWr9n2k0P97o99YhSG6YxcBEga+mVchowpPwqOD/RL8eKFFO2xZ12MN7otjERyOpMMgVBvVSD2V5NQXVcEOOqAzTPwNSd3vJd7T7yO4VjBm6Y2n3N8JokN0v1QfnWPTkk/I7T55ef45flYCmkxRY5y4X55fPSL7v9PQ5GuaTf/EZ1dfG0zkhgCVkzGO0MjE5XpWkMVG4AqKWyUW/qggdL5xoWdIBnahNa/lG/DPulzqD49aTP9ygntJE2DvW2AS0D6kODZVauXC66sdE+gy6OqQT8VhZns86oVu0ga9pb9o5/jwUDRlw+2cNN/s7CNhJLWpiEf+VQjRdMCV1+bjLgt8rFArZx0RDs1cWUVZdRBd0Wkr9oJKjz381R61U7e6f7y83DtFkoUWs7M0Lg/NDwTMFSrn9+XCsvqhsEuYq+z++Yni8PrmPHGft3pePgqbe64aArrvVFxBBVICu5bEWNg9swHktJs4RMSsYJwzTSGW3vROlg8BlG1sppvQSOWeo5ljrwu1JunWxt9EVMcV6cpD5+c7wyYDT3nH/PNKzhoS6z7kiGbw4M451drp4nfF8wSWdEw7RxPelOCe1Xk3ouKP4pqYyfG8DWyyFPkCDFFj//VVPQGx0DHyjBtyUmUdXoKHPc+Ah8GoCwuhcNg7gijpEYyNq1s6vpG5hNFy+/EIZpdXpAHeQ1IJrGsUBzz12euEFN71egABeEqjPfMzUYvdgvx6ESWLBhVixKV0+NJ7qB7WJcO6LUrW/d2K6TobIbXhpAaDCCzjjJgPGHaZW2k4hYatv8DOgwn3XZXVurMsvPDHK+N+ntXXkKcH8Eu/XjY7ggI2WRYsmmGGcrghpefkFmGeSYWbP40FDjZmDGd649bTCCD7Jqnx2YYcKk7wNSAc7r2YaBqJHNczlTAD0Z9DpS5FPbtx/wZ6qrIRiu4j6/GSSkHSmsNNGdpAZMr/MgfhppZqfwHG/kfW1NN/oZNy3e9NCAFOc7MGL/oOsgTuLW72GXmS2HVx84yiTpi7P9vA+Y4sG9T4oou2EGTRGaXqAaGxdAed4d6FzD2zAmJevPVgLjJjlMMzVM4/RQXqpsTq0wcWwZa/mbRsblEHq1O4B8DU+Qb6A4X/6jdCCW1WkLprEnBMNz/z5+bnmNwWRX7Uy0pqNcbLPrGRvSq0tgBbKaq6fW1gi0RKhPDHJ2V0B3j/k4D4rSHjs+zrk8FsOCDzeqA2jNCWp+m7g22Ht6hY1NSy1JV3vtjA/TYE3HubOmTT4qPV+vdXFqZTb5aklSY7RmIjj8o6zYDlt/+GVYa4qy4hMgHY27x5YVBQsI3KFQvcZ4jZ+5DeYnWtNRzh0YzbtI+po0zXO8ULje/uYTVQPYqoLlcx3KP+zne0gUUXamHK699Yy24ogBNSPH6JE+QDX41H1glgKQWlzbbE1LMILOiJaQ2XwaQvN9z0epAGiHeqhfMuAsJWzlxZ9rRVX1UwlhZ80u6i1CoDzme5EJ4MP3zEyNrROqowlmBqZ5mC4fGlEhdcZaGiaPhvautzXKG5cPhmfpwuIXbjmEef1Ggm2Bw4xdCbqUYZICkC4MNvH1jll2pwjNoBoYpQ5q3odn6rkyYMSudQ1gbFrpbdKUQX5Qpg/dNlN8PhPNe36v151DflraK7pHQioa2rTppocmtDgXdCujm/sd2JTVlHvs6v9GQftulyYN09Ka9oZpzDfLu1peUnLWl7qhcsC0XzLkN8f9tT/jWhIkHOf8ByB6jV5mC+67d5TirVwpHnAcMFzlLeM0GJuGaTMDA9Y0HoZtGezmQ5CWy1Mxq+4BGGtwcHLD8E/YHU3D2eGmTXCqPeVdeQAkPioPgdO6pUy9UPnhNzYgcL30GtGJ1nTcdwslTJtiDwMGm+SjLoO2st3Ip9+V1nOfL8d0+c1+fmtK4XlLvxuD6wX8ZKbgaOjwG9lIUVVBVzHDMMc0JR2hInIXsobPDgCMsZ4OrDFOpoV0RPmsPlRhZpl4RkeDAENZZ16UcT76Cz/fI0Vg2caE/QsYi0qH9PhrgGbqgOpjgdMQb3+unQhcO/iDLBm0/o/zw+1l+In5qoGYDEUZkeJv/bwOCwXZ6O3pQCzJWQQiV+U4owDvMtBQWMtA/3sQLQEkGCccSgSLayMqdtRdO5hJyIqW+Xs+TsxEFGCbFpBIQW/57Ko6as1mWw6GNm++9iExYQmUSfI3U66WWmfC9Zn0W/8HaekWSjTPwICfUe2cYdJwPsRaRzZp2gXB9bwUEMG5vfwPfj6HlZIu/7O0rwBpCmUaHvfc2j3rxMVMU0O+uqcMGHUo0fgwDWAMqZpKk8MxZgZinB9MWSCPOmMVQwGIERl9ecPn7nmcn+d9RREZvTPpizukZW+XndUbHwPEXJs63krTgWDAhJQjPyMGoPM2mKvJo764Q3WcOBcsyYq1tZxXSyEZ/Vnc53vq3nvNENl7XIPXKtoAImPA6MUJu5qGafAzRrWV3phxloFortRYpWiardY5Sr2TKv82HDrp53dfU0T2vCwZ8kuhjJIviq92cqEGSrt6XBuPhrfatQM6Y5MBA2CMtTXtAKxWaWMgKr7VZ12s+wam+vr81iDjb/fTP6IUUPaGZMB3SLePlXA6AOMs89xHWLXei+Pr6UBYQtbk2tl0Mf6IX72vZoM8KWgXpqpgpWItL7Wlb0TZjUF+7y/7ed1faKp7+yMjWkylQ3G3nN/1dEkczOodd0/xWy0+YfuCCZJR6oxoBkauRTTTuDU+muFZCRjoINIlRIvtQV683E/7PqE0L16eDvg10hKsMUs7Py0Q3FSh6mnIytbvKDdEs5/xtG2jF0UUL5SA4Ek9T/JZgKKGAmtVNmzOr4JVNH4+90eK5vb+WpLzXjIQI3CvKYsb8RpJK3MvkAuerQHTuLh2000gGd0wree3XTpaUuI8oI2Af0HGbg2y5U9Ah/HTvU9pltz7xKTPNsPmUe7jHlkptVgC/ktjx/QyBB5kCcvpwAn7M87Ol78kz2/2nN6g7NeAaHs0nrJEvRneJ2xu6py9T/HzuL9TZ8h+L8kFge+ggc9mH3bD77r0V3WWBgxp1hlhq7+A8ouUu06DGN5To5pOUy3QBcDK2aJc/Dih7Izk3F33744cZvzEiIrrjZ5Tc+JiRtkhFUmvVe1ChoZpM3Oi5kut5YzTNPkZaZgMyp1hVpx8MPt0318ILP7pfvErCWGnh4TfkPSrasOF6jQBac0C+Mym8H1lFEZUjJr8p3NXlg8LCP+q/PBMvxPqK6QFhgmkLflK2HWdAVs3nR3kmsT7giKy5+eTnIVpLu6AoRv7BRWINDg9wEjQaDB2aPFbfrqng2QkSjLq4aO2uNOl7ZzvRsGGBksHYgCN6Kf7QKaE7np8Stib0r5IYOeLiLCdEREM5ojhdAIAI0i9OBdfg829/PerqnpQnLNN0E5g6MA7cu9tKliY8btCwi+DbW9g0Uinu/PR/vsPGJqeW35eTNmmdCBuAakEIl5O2vtTXs7IMWDcE2bFb/vprV8sjwkJv8usZ6wvQ0Mg170ahhVYERPl4spkwP/kSE7x3RcE3yJP98unJLT4jSQvT4zp6L0R5R9I+/zPQ7r0LD++IQDZ9ID/SZyXJ4WEvz/J+YnwDdJ0f+9TDnTH3vs9bewvPy8h/KNxzq+Jc7EXFgXAV3cwBCiwuCD/UzEK++UYGGcWqpeGcGCRXEKmQQ3vIfBBunJJVl7ujHOxkFJ+wqHsBtHSTyjBAevQazs5/2RCRR5RcV2U8bthKAGAgTK+ASzFnF8VD8on+e9vWixh/nYB9FGQslKBl7MUDDafujWi/GsRZf+eEv7XsPnpUUet3bcrLf2E08zCnid3eqMXAUCneuy4dRl7HZwrF83tfaof1xDoSB1a/VaUl69LSPn6MGfHJcPyV4P55eekX7rnsX78llpqqaWWWmqppZZaaqmlllpqqaWWWmqppZZaaqml+xfB9BssdkjJ6CXTc7ueB8eP+XGApobVw+F85e2rXJZ10qbyoWd2q0dumLu5cZPxblU9GCb9V7Ow4YRu98Ewmb/aDSjhFFHYLN5PG96f2l79LExZ4vuT6H2br33Ih+bKhx3KUrRut/vgeG730Z3B6EVwYuzMQvXk/fFwamr7T8v6dg/sMHafvnhB+YiEls+dyUcvnc52PWc1hy7B1oCbNpUPBf7BCnG4yrJs+b787/PUJ3iO40NQ/ycsxoAdsuLevrcmhJOY8NuiTOwLe3w5omxfRPiONBdzab78x/BZpXlnNi9OmR6Wt8cZuxL25qmnWKe0x47rDPj3UsJvnh2wV/vPAaRRxi88bVt5S0r2v1nQzJC9dnZreUvS59s3zE+eRjTU6bPNaV/8sOPtRju7ULwiIeyG6T7/VnDenv1u8xtno2D9tvKWKFt6t/9sfzQ7WHpmQvgpMWFXxITvDAnfF2Z8X0LE3VHGvtmhIo66o5f67wEl/eIDp19Y3hJn7HP7a/wmirKl13UG4gsx4bdEKt9RlPG9MRG3dHLxhbTPftd/x9D64e4npLTYluT8ljgrbgl77NY447dGGbstytjNUcaunl4okzQvGz/jSMnym6YH5S1hr/hBlLEdJsTd4lY/7lHrs+XnJ7RYWL9YVadfAvvNiCrK+F1Bj90aZuzHYY/L+xtgjWJfnD87P/oleA8OM4oI33nGZXK3qdhP1xD0iIjwL5/5FbnD1/kgifw4KR2dAN8Nn3ax/DDrHvjUwI+DKabszbD48zS5i77IQFL6cTDFVGyFuJ0+fy++v2GhfFWYcb7xYrkB+lfThZXnuRPCzj7rclgvWHzIf7YSJWT0jk5ffH/TpZXayRX2TewVd4Y9dicAElahb9oOK4/E3Qkt/n5qaqom8SPKP/HZq+DkWb54IGDsXLTz0QkVm+GoNEg/zMoq6DFo2x0h4TsTWlVQpqRflgkVZzRJyrPIvU8Me+w7sOvGum6xd12v2BkALjJ+d5ixvTLtS+Fg8/KODh0/Tzol/J2An6BXVut6bCcOtYiw3i2m/DpILCRid9AbbYTV1jBUwzAMa95gwWvYHXWSXNyx4XxYrOokW0qKk2DFTdIXd8KwU0tcU5zxv4DlYwkVu9J+eYz/HBZ6hpnop0MhgozvUenxT/jxME33yzdCA8I6SQBxQooVt+lNiMjV0nle+1h/elgeG/T4Hlh+Jr/lydin8XOfkpydBbwKsuLv/GeTKCJL70n6vITOEBH+jZjyv0wGS8+GhoewYVA+u5Pzvwi7xcVnbJebaw59NSAhxSnQ6cMeH4A6g59NIjgfMCbsPACCWjzLtsARKzAKQdtOnX/P42Zo+dqQFF/qDKpqI3RswrbAKInT2by9esK6jH1btkvOft+UG76B6ZC9T4N1kDER1ylBxv7rUxeVj8fvJ4S/43TJM341LMB276PTx6CHxb1iABFjynesJKqBou6elya0+PBJi6Udqj80d/PDwi6/WjKKiH+rvyH1z6MjKv4bJE9ExLT/HGiWjH4p7pfFuh7/Ttrn/yg/sST8htkvjvdSQ9M5+yN5UCThy/Lo2FzsjYfFsX48Q7B0DUALC07x/elhcSx0gCgvC1jSlsIi4C5/J46DKSHiLJAwCeGr2jkBPlqLSLEbpEpE2blNq64NgV7byfn7Zxo+140p/7jkcbZ6MIL0Xi+/hBQ8Jfw9/nNMcVac3BmUcnV4Qkfvws8AjGGPfxtGoqbFz0AzhL0+znkBHT7N9tXixJT/qZTKhF++5fvjo6KklCz/QTrkHHpt3B29zX++WooH7DXpQBSdoWDJkL0WP0uISCUQe/x7TWsVgWAnBYgT9thmrTv+AKReulAe78c1lNLy+NMhXSq2RoR9aeMl8hvhG2DFsx8XKKaCyi2Mx8BYHhtkoggzcS3oYyD5kz6/HRR8HM9QTMRnQDLCiOA/a6KEsDmQGGG3+PrG/O7H+M9XSwDGT3159ZJxpls9GY5HA7UnImy9/7yJkqw4V0k3/k1sZG4e7lZghDWnWfmq+luKzrigfGYwx287DTqdt79l0ufvADBGmbhi+vKy0Rg+KqKjz57xZTnkbJ+aWtma2x+FvWIL9NyI8Ms369Pr40H54jgX90DvTAj/M/8doPVf2v2EoMu/I7/X6LHfgXshZZugXFEuJp5QlQ7K47VqkW2YL58aEfEtlT87r+mdkHIJxtDbUyfN2XFBj4soE9d+ipaPj4i4SNfj6qZ1kmnOPnM6DKX5/sEIBgscZSIld3fUWP/VUkT4KZInVAxWs6vubL98G/A9zMTdoVxwvH+C/dQTKkSUCz69wCzopGTMFBjDvDqu/pYieTDBoNyXDMoy7Y9qqhgM06B+hD1+5dT2hs9bwcSPu+xqiJRk/JA3U1+/dfm5Sc5vl5KFKMZHVJwrGzbjF0/6pgL0jdMurKp1Pf51kIpwD77DSIe8iKnYNUtKaSz5lA7Y8bIXE3EB/AdGdoZiN/TMtMfHjIuYllR+G0MbJGOPi5CI6+E/fE8dEXEbpJ1k4rM4LpCRjKvZ4KjT52+DYT/s8Z0gqfznB0JJzk8ByRhlYlWSMSFsBuKv6/KtqzV4wE0XZfxGaI+0X1oeAhgjwr8Fp4al3mch8MVieO7Ss5JcLCrpx87x29qAMcj4FRuubHDrbVrcfXRM+P/MgBGQ8RP95wdDUVb8vdYNv5Hm/N0RAddQuTydF6/04xqCzwk2gYJNuN00CJgSdPlXoHIxLf+x/oYiKRllXvxS2MRI3sv5R9QwK/akXg9ecZgGMGbieqNQAz+m50E6jEv0mLBVgzGh/MNguIUZ+6ZvkBwoARgPRGeMKTtv02VyZ7fT/GeTCEAbEjEECRz2WGLug2sn7PFvKgOPLwAPEirOjoj4fET5RRHhd0q1Khf/3PRhP4BxI+ibhN+WUHZ2QtmZMWWfhs1SZYTZC8onSv9hv6qmM/ZHfgKGZgbFb6b56D1RNnp3h/J3Tef8PdO0bDQUOhdVjw66/Fvy46pMLAEwgkyc6ccztL4/OibKOAszce96WtY+DAdDSe6AmonvzF5w25ghAwYMgDGmYrtRC8BxHfbYuRLEOb9uZruTRjCcy68U+3VwbRgWx4aZ4FHG/ws796PeaIN0GxF+N97CI83YZ1T6+x+mI8o/Jnc5y9hXJ0knsGpncv526LwJ5e+CUWVmwN+9abF8Go7XoYXUGQPCh/sbpqeqqQdFRBCpgvVY6D9fiaJMnCPVAWRs6mH6m3Kr64yLIGPALxH0eBn2hPwQDlSROC8WIzJ6WT1FBUapMsDmAJmowp4QQZeXYZeXMgLoR3HGvge+RYjsJ2AooewLn7rMfdEnd+7KeNePZyil7PhkIJblTgWEf7czrP6XH8dQQth67Q44x38GO1UERNwBlfQd1UAARmkYZOKyzde6rwDBdRARcb0CjDjHSJE4F10oU9MwHYJk7HEwfiwYz768fFSU8e1SL83ENQaoMYAR/HID/jc4nSaKc36S3KA/K25834QZHlnejBfAVyld4GP6TFQdWtb8dR1jwMAwPQHYhkBnjnvFeVrHPCDJGHQLOdyGxElGCUbCvwXC4dTe6L1T2fLzYYJAelf6xSvAWo4yfgl4ZVIqvpueu/QMnC7gC0a/IOPfivPilXC0S9otXh719LfsMK7HWbEdgBb3WYBfxhTPFcfOzPMPht3i/RHlXSho0OWZH8+QPkj9ElB2I1J80n9uCAyXsMdvhC2EY8K3xpT/Y5pXp6a5ODUm4lTY9Cgk4r/lrgaEnXeUt39iPFRgjIj4su+ojTP2qqQv9kFvNP7AmIrzpNvBG6Zn59lx0NtDTzICxXPlC5Nc7JCM7KkhJczERukLXIVkTPvsTTGFd/mecK55tzOY/owpf2/UK/42yvjfhBm/HfTMJGO/j+MZybhaAybusQ0QPyZ8uD/wGjq7Xz4q6LEfgGoR0cJ2NgNG0CWbNlkA2rK9egx0aKXC8Fq7S51R+hnZFeC+ws8sgWSCSDER1ywi3+EkAv3p05dLN81EyQgUETGnzgDhH/CfGUqy0YnguTe7H4BUAP1VBv05qtoNQpZvp79FR0TYm6Qzl5ZfxpLRUJzxkyXzhuWuDYvlr8d5+ZkVwMgjAmAcdzvMEv626aEQ0iImo3dEhK1b7TANp86HPXa3dMqvwAtM0OjTMBp4MxnWgFklGNOMvxvqH+XirjRb+kX/eRN1CHtN0hdl2OMMrGNzf/P23U8AqQaCwXg8migi7J+liy4TfXxfSkY5+8OvhG2j8TNLab/47SRjTBkxridMojQv3vfpr6w8TAPFVHThG+eVhrKoW1wsHbIZmwt67A0xYW8J5sq3RD1+Qtzjbw167M0R4e8MM/EDYGrc5x/H78thWk4disu725EnX5N06BOeScAS/p8RLS6Rm5J6OqMxYAJvmMaUELEeyhBS8UOYP1cujv2DESjKls9RnYZ/M5679Wj/uU8R4d9WwGevx/djIxkzviowbtxWPSPu8VuV3itm/Oc+aX6dD0Nt1GOXYWmqdUYJxpCMryswBMaJnlYd1u4b144EY9kMRjj+Ic6Kz0MCSS52dujorX4UTBEp/urTX5WJ9vxnmOKMSzBOkh7Q60LCi5gIlvbqPimfEipOg2kqcLpOaUMFCA720dNrV4B+V39LUbSt/PkwY9+RpwlksLsWSJZxnTHoMhH2YLFEczqgBsSEX6Q6j5LiCZ3c0TAF+d6Xx5TtlGXNeA9mpPw4mELCr5eGQr5cG6YNGMNMUHx/JYoJO1VO3w7Fkq8rY4KhMyZsgzoGhPMoZ6/Dz8HzEvaYmoGZMEyvP3ffL8QZ+3+ynnQ0i5+lOX87jMDSBz1pmAaC1TZBb/kSaHCYNAeDZWbAXg/bqMGeK+C4hbnqOOcnhz32feU3LOb9dDAB06XeMcH9kZDR6dLv1OMX7k+fSXt7jokyNpKHI5HlN5r7IBmVG4lffmaDZDQUk6XXxH2xT+7TQ8Yl42y+dNy6OSaiXvMwbQjUhCBjt8gdMOblcP/XfpxJFPdGfwpbT8sZo0x8O8qL98GWLbDaCHjcocsviIbs92IiPg9lVJJxqS4Zs0JNBxJx8cZt5fPg+GHw7UKYnl9+DmwlM7uw7+lTlVtSBzowzNhA24JhlFLxrylZejW06Wnbyp+HjfvTnP1xQsX5cqMu4FG3GHOlARhhmJaqF+V/ApY+5LVx29IzZgajFyf56MSE8Gtkp6ewCmnvr+L35dy00rv/8/TF8sUgtc8YlM+cadoHCNbWxb3lLTEtOSAYelOU8TuDXvE9aACoCPRKJRHY9cGcA0UTBb1iQa5AyfhH/GdpvvQMWC0irdRVzErA6pVgbnTBZ64Gx7g70y+ioxNg9UzQ4/85STIaAqkCUk15Aor34WfTQ/Y74CUIeuzmqYlDiKKALL8F9oSUw+4BrtqJesvHJ4RdD+WQQ1aXL4c9/t9hj3036LGdoAbA/YiIpaBXnJ3Q+mKDmPJ/glVPEVFO9LDH745MyPiPE9icv8evAvcafg9WIcE0p2zby1QbBt1iR9jjN0Eap1+kFkiA4bSuW/wVftfQvyzuPnpdl90EkjHosl1hj98SdPmPwi67PcjYCMotPRuU3x5m/P/47ye0fJd0iCtj7scBvNdjdwRddqcf1xJYoUFvdFaciauCHrtt3VyxL+gWd4YZ+0bYK84FH9jUlv3PrwZzS+H0UFwxQ0cn+M+gZ6YDcU3QHfVhxYf/vIni3vKbZ7fxr8IBk9Bx4B5Mxq9f5FeG2fJnfGvaJ1gQG2Xss2kuLk8Gy2/Az2DqKuwuXxZkxTlN/kyf1p27/A8zW/nV8eDAzzpR29gVJ0U9PljXLb4XdItdQbfYE3TZD2MitkdktCGh+37Dfw8I3CfTC/zKoMcuD7r86jDjV8cZuybK5O9rIiKuDbsFmaSTpYS9Ouyxz4Vd/o1grvhx0GN7YBlZBPnOjcJkbunZ/juGzlq457FRVnw+puKKoMuuDrr8a0GX/Ucwx/8jmBtdCQZL1GPrmvYOB0ro0ms7A35lMMe+GvbY1yAEXfa1YI59zY87Rmd2b38kSLC4v/uF6cLSLx7oBL9cDdy9/ZH+UiQg0PvO7t/5KLxIdzU0tXnHw8++/M5HwYpn+A/D+5nbb3+knF5qmItuIgCbr7Oc0K0eDGWSjvNVpjP1bzf93OZrr52s+6yC5F6WdPm5cNDj+rz8hSZeYYLnwNPN1+54uCkv/Dbhi1C34Y6HN83LY9qYV4+B5Wvrh9Xz5bC+mpXjVfVTMCsG/Jb56by/+M3bHrFl+/cbp3kxweyTfdeGSl79uC211FJLLbXUUksttdRSSy211FJLLbXUUksttdRSSy211FJLLbXUUksttdRSSy211FJLLbXUUksttdRSSy211FJLLbXUUksttdRSSy211FJLLbXUUksttdRSSy211FJLLbXUUksttdRSSy211FJLLbXUUksttdRSSy211FJLLR0Y/X9kMlB8hnQJhAAAAABJRU5ErkJggg==" style="height:80px;width:auto;display:block;border-radius:6px;" alt="Gyann Globe">
+  </div>
+  <div class="anim body-text" style="max-width:750px; margin-bottom: 24px; font-size: 16px;">
+    <strong style="color:var(--text);">Gyann (ज्ञान) Globe</strong> is a knowledge and execution studio built for the ideas economy, working at the intersection of financial rigour, strategic intelligence, and cultural storytelling.<br><br>The name carries its own philosophy — an organisation that believes knowledge, when well-directed, builds better businesses and better cultures.
+  </div>
+  <div class="anim grid-3" style="margin-bottom: 24px;">
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Studio</div>
+      <div class="card-title">Documentary & Series</div>
+      <div class="card-body">Production, visual storytelling, and original IP development for Indian cities and governance</div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Consulting</div>
+      <div class="card-title">District & City-Level Work</div>
+      <div class="card-body">Governance consulting, CSR strategy, and public sector projects with district administrations</div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Proof of Work</div>
+      <div class="card-title">Ghaziabad Documentary</div>
+      <div class="card-body">Produced a documentary exploring Ghaziabad's industrial identity and urban governance story</div>
+    </div>
+  </div>
+  <div class="anim" style="display:flex; gap:8px; flex-wrap:wrap;">
+    <span class="pill">SWA Registered</span>
+    <span class="pill">District Governance</span>
+    <span class="pill">Urban Storytelling</span>
+    <span class="pill">CSR & ESG</span>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 2: THE CONCEPT ==================== -->
+<div class="slide" data-slide="1">
+  <div class="float-dot" style="top:10%;right:15%;animation-delay:1s;"></div>
+  <div class="float-dot" style="top:50%;right:5%;animation-delay:3s;width:8px;height:8px;"></div>
+  <svg class="skyline" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,80 L0,50 L40,50 L40,30 L55,30 L55,50 L80,50 L80,20 L100,20 L100,50 L120,50 L120,35 L140,35 L140,50 L180,50 L180,15 L195,15 L195,10 L210,10 L210,50 L240,50 L240,40 L260,40 L260,50 L300,50 L300,25 L320,25 L320,50 L360,50 L360,45 L380,45 L380,50 L420,50 L420,18 L435,18 L435,12 L450,12 L450,50 L500,50 L500,35 L520,35 L520,50 L560,50 L560,28 L580,28 L580,50 L620,50 L620,42 L640,42 L640,50 L700,50 L700,22 L715,22 L715,8 L730,8 L730,50 L780,50 L780,38 L800,38 L800,50 L840,50 L840,30 L860,30 L860,50 L900,50 L900,45 L920,45 L920,50 L960,50 L960,20 L975,20 L975,15 L990,15 L990,50 L1040,50 L1040,35 L1060,35 L1060,50 L1100,50 L1100,25 L1120,25 L1120,50 L1160,50 L1160,40 L1180,40 L1180,50 L1220,50 L1220,18 L1240,18 L1240,50 L1300,50 L1300,32 L1320,32 L1320,50 L1360,50 L1360,42 L1380,42 L1380,50 L1440,50 L1440,80 Z" fill="#6FA8DC"/></svg>
+
+  <div class="anim tag">Concrete Chronicles</div>
+  <div class="anim title-xl" style="margin-bottom: 12px;">THE <span class="blue">GREAT</span><br>INDIAN <span class="blue-dark">UPGRADE</span></div>
+  <div class="anim divider"></div>
+  <div class="anim body-text" style="margin-bottom: 22px;">
+    A pop-governance docu-series that makes the Indian city the protagonist. Each episode takes one city, asks one governance question, and tells one deeply human story. 6 episodes &middot; 35–40 minutes each.
+  </div>
+  <div class="anim grid-3" style="margin-bottom: 18px;">
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Format</div>
+      <div class="card-body"><strong>Vox Explained</strong> meets <strong>Anthony Bourdain</strong> meets <strong>TVF's sensibility</strong></div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Tone</div>
+      <div class="card-body"><strong>Witty, kinetic, visual-first.</strong> Not a lecture. Not poverty porn. Lifestyle content with analytical depth.</div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Audience</div>
+      <div class="card-body"><strong>18–35, urban, digital-native.</strong> They care about their city but have no idea how it actually works.</div>
+    </div>
+  </div>
+  <div class="anim body-text" style="font-style: italic; font-size: 15px; color: var(--accent);">
+    "India is building the largest urban civilisation in human history. This show decodes the chaos."
+  </div>
+</div>
+
+<!-- ==================== SLIDE 3: KOCHI ==================== -->
+<div class="slide" data-slide="2">
+  <svg class="skyline" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,80 L0,50 L40,50 L40,30 L55,30 L55,50 L80,50 L80,20 L100,20 L100,50 L120,50 L120,35 L140,35 L140,50 L180,50 L180,15 L195,15 L195,10 L210,10 L210,50 L240,50 L240,40 L260,40 L260,50 L300,50 L300,25 L320,25 L320,50 L360,50 L360,45 L380,45 L380,50 L420,50 L420,18 L435,18 L435,12 L450,12 L450,50 L500,50 L500,35 L520,35 L520,50 L560,50 L560,28 L580,28 L580,50 L1440,50 L1440,80 Z" fill="#6FA8DC"/></svg>
+
+  <div class="anim city-header">
+    <div class="city-ep">EP 01</div>
+  </div>
+  <div class="anim city-name">KOCHI</div>
+  <div class="anim city-subtitle">The People's City</div>
+  <div class="anim city-question">"What happens when a city actually empowers its local government?"</div>
+  <div class="anim grid-4">
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Central Topic</div>
+      <div class="card-body"><strong>Directly elected mayors & decentralised governance.</strong> Kerala's experiment with real devolution of power — Water Metro, Kudumbashree, and integrated urban planning.</div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Structure</div>
+      <div class="card-body" style="font-size:12px;line-height:1.7;">
+        <strong>HOOK</strong> — Host navigates the city entirely by Water Metro & integrated transport<br>
+        <strong>ACT 1</strong> — Why most Indian cities don't work: weak mayors, fragmented agencies<br>
+        <strong>ACT 2</strong> — The Kochi experiment: decentralised planning & transport integration<br>
+        <strong>ACT 3</strong> — The women who quietly run the city: Kudumbashree's invisible governance<br>
+        <strong>ACT 4</strong> — Do Indian cities need directly elected mayors with real power?
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Information Needed</div>
+      <div class="card-body"><strong>Municipal governance</strong> structure & mayor powers across cities<br><strong>Water Metro</strong> ridership & integration data<br><strong>Kudumbashree</strong> scale & impact<br><strong>74th CAA</strong> compliance<br><strong>Commute & mobility</strong> comparisons</div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Interviews</div>
+      <div class="card-body"><strong>Kochi Mayor</strong> — local power, autonomy<br><strong>Kudumbashree leaders</strong> — women-led systems<br><strong>Urban governance experts</strong><br><strong>Kerala planning officials</strong><br><strong>Daily commuters</strong> & ferry operators<br><strong>Critics</strong> — limits of decentralisation</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 4: JAMSHEDPUR ==================== -->
+<div class="slide" data-slide="3">
+  <svg class="skyline" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,80 L0,50 L60,50 L60,25 L80,25 L80,50 L140,50 L140,15 L155,15 L155,8 L170,8 L170,50 L230,50 L230,35 L250,35 L250,50 L320,50 L320,20 L340,20 L340,50 L420,50 L420,30 L440,30 L440,50 L520,50 L520,22 L535,22 L535,15 L550,15 L550,50 L640,50 L640,38 L660,38 L660,50 L740,50 L740,28 L760,28 L760,50 L860,50 L860,18 L880,18 L880,50 L960,50 L960,42 L980,42 L980,50 L1060,50 L1060,12 L1080,12 L1080,50 L1180,50 L1180,32 L1200,32 L1200,50 L1300,50 L1300,25 L1320,25 L1320,50 L1440,50 L1440,80 Z" fill="#6FA8DC"/></svg>
+
+  <div class="anim city-ep">EP 02</div>
+  <div class="anim city-name">JAMSHEDPUR</div>
+  <div class="anim city-subtitle">The Company Town</div>
+  <div class="anim city-question">"What happens when a corporation runs a city better than the government?"</div>
+  <div class="anim grid-4">
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Central Topic</div>
+      <div class="card-body"><strong>Corporate urbanism vs democratic urbanism.</strong> No municipality. Tata Steel runs everything — roads, water, electricity. Perfect infrastructure, zero votes. Efficiency vs democracy.</div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Structure</div>
+      <div class="card-body" style="font-size:12px;line-height:1.7;">
+        <strong>HOOK</strong> — Host enters expecting industrial chaos, finds pristine order instead<br>
+        <strong>ACT 1</strong> — India's accidental utopia: how Tata Steel built a city from a factory<br>
+        <strong>ACT 2</strong> — The system that never sleeps: tracking a maintenance team across the city<br>
+        <strong>ACT 3</strong> — The trade-off: democracy vs efficiency, citizen vs resident<br>
+        <strong>ACT 4</strong> — Should corporations run cities? The future of Indian urbanism
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Information Needed</div>
+      <div class="card-body"><strong>Tata urban planning</strong> history & model<br><strong>JUSCO</strong> service delivery metrics<br><strong>Municipal governance</strong> comparisons vs Ranchi<br><strong>Worker demographics</strong><br><strong>Corporate social</strong> infrastructure data<br><strong>Economic dependency</strong> patterns</div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Interviews</div>
+      <div class="card-body"><strong>Tata Steel / JUSCO admins</strong><br><strong>Longtime residents</strong> — Tata vs non-Tata<br><strong>Factory workers</strong><br><strong>Urban planners</strong><br><strong>Political experts</strong> on corporate governance<br><strong>Young professionals</strong><br><strong>Critics</strong> of privatised governance</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 5: GHAZIABAD ==================== -->
+<div class="slide" data-slide="4">
+  <svg class="skyline" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,80 L0,50 L40,50 L40,30 L55,30 L55,50 L100,50 L100,18 L115,18 L115,10 L130,10 L130,50 L200,50 L200,35 L220,35 L220,50 L280,50 L280,22 L300,22 L300,50 L380,50 L380,40 L400,40 L400,50 L460,50 L460,14 L480,14 L480,50 L560,50 L560,28 L580,28 L580,50 L660,50 L660,45 L680,45 L680,50 L760,50 L760,20 L775,20 L775,12 L790,12 L790,50 L880,50 L880,32 L900,32 L900,50 L980,50 L980,38 L1000,38 L1000,50 L1080,50 L1080,24 L1100,24 L1100,50 L1200,50 L1200,42 L1220,42 L1220,50 L1320,50 L1320,15 L1340,15 L1340,50 L1440,50 L1440,80 Z" fill="#6FA8DC"/></svg>
+
+  <div class="anim city-ep">EP 03</div>
+  <div class="anim city-name">GHAZIABAD</div>
+  <div class="anim city-subtitle">The Engine Room</div>
+  <div class="anim city-question">"Who actually builds India?"</div>
+  <div class="anim grid-4">
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Central Topic</div>
+      <div class="card-body"><strong>MSMEs, logistics & India's invisible industrial economy.</strong> Not a real estate story — a hard business story. The industrial engine powering consumption, infrastructure, and manufacturing.</div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Structure</div>
+      <div class="card-body" style="font-size:12px;line-height:1.7;">
+        <strong>HOOK</strong> — Night-time trucking visuals; host tracks one truck entering Delhi<br>
+        <strong>ACT 1</strong> — The city that builds everything: MSME clusters & manufacturing belts<br>
+        <strong>ACT 2</strong> — Hidden billionaires: massive businesses inside ordinary factories<br>
+        <strong>ACT 3</strong> — The logistics game: supply chain chaos feeding the capital<br>
+        <strong>ACT 4</strong> — India's real growth story: blue-collar urbanisation vs startup India
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Information Needed</div>
+      <div class="card-body"><strong>MSME statistics</strong> & cluster data<br><strong>Freight movement</strong> & NCR logistics<br><strong>Export data</strong> from industrial belt<br><strong>Manufacturing clusters</strong> mapping<br><strong>Labour migration</strong> patterns<br><strong>Warehousing</strong> growth data</div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Interviews</div>
+      <div class="card-body"><strong>Factory owners / Sethjis</strong><br><strong>Truck drivers</strong> & transport operators<br><strong>Labourers</strong> & migrant workers<br><strong>MSME associations</strong><br><strong>Logistics experts</strong><br><strong>Warehouse operators</strong><br><strong>Middle-class consumers</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 6: GIFT CITY ==================== -->
+<div class="slide" data-slide="5">
+  <svg class="skyline" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,80 L0,50 L80,50 L80,12 L95,12 L95,5 L110,5 L110,50 L200,50 L200,30 L220,30 L220,50 L320,50 L320,18 L335,18 L335,8 L350,8 L350,50 L460,50 L460,25 L480,25 L480,50 L580,50 L580,15 L595,15 L595,5 L610,5 L610,50 L720,50 L720,35 L740,35 L740,50 L840,50 L840,10 L855,10 L855,3 L870,3 L870,50 L980,50 L980,28 L1000,28 L1000,50 L1100,50 L1100,18 L1115,18 L1115,8 L1130,8 L1130,50 L1240,50 L1240,22 L1260,22 L1260,50 L1360,50 L1360,15 L1380,15 L1380,50 L1440,50 L1440,80 Z" fill="#6FA8DC"/></svg>
+
+  <div class="anim city-ep">EP 04</div>
+  <div class="anim city-name">GIFT CITY</div>
+  <div class="anim city-subtitle">The Futuristic City</div>
+  <div class="anim city-question">"Can you engineer a city into existence from scratch?"</div>
+  <div class="anim grid-4">
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Central Topic</div>
+      <div class="card-body"><strong>Building from scratch.</strong> India's attempt to create a Hong Kong on barren land. Underground utilities, automated district cooling, SEZ regulatory architecture. Incredible infrastructure waiting for people.</div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Structure</div>
+      <div class="card-body" style="font-size:12px;line-height:1.7;">
+        <strong>HOOK</strong> — Drone shot of empty, spotless streets; a simulation-like city<br>
+        <strong>ACT 1</strong> — The blueprint: underground utility tunnels, no visible wires<br>
+        <strong>ACT 2</strong> — The underground city: district cooling, automated infrastructure<br>
+        <strong>ACT 3</strong> — The ghost town paradox: incredible infrastructure waiting for people<br>
+        <strong>ACT 4</strong> — Culture vs plan: can you build community from a masterplan?
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Information Needed</div>
+      <div class="card-body"><strong>GIFT City investment</strong> & occupancy data<br><strong>IFSC registration</strong> numbers & growth<br><strong>Utility infrastructure</strong> specs<br><strong>District cooling</strong> system data<br><strong>SEZ regulatory</strong> framework<br><strong>Population vs capacity</strong> ratios</div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Interviews</div>
+      <div class="card-body"><strong>GIFT City MD/CEO</strong><br><strong>IFSCA officials</strong><br><strong>Gujarat govt. representatives</strong><br><strong>Resident employees</strong> — daily life<br><strong>Urban planners & architects</strong><br><strong>Critics</strong> — culture, liveability gaps</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 7: AURANGABAD ==================== -->
+<div class="slide" data-slide="6">
+  <svg class="skyline" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,80 L0,50 L60,50 L60,32 L80,32 L80,50 L160,50 L160,20 L180,20 L180,50 L260,50 L260,38 L280,38 L280,50 L380,50 L380,14 L395,14 L395,8 L410,8 L410,50 L520,50 L520,28 L540,28 L540,50 L640,50 L640,42 L660,42 L660,50 L760,50 L760,18 L780,18 L780,50 L880,50 L880,30 L900,30 L900,50 L1000,50 L1000,22 L1015,22 L1015,12 L1030,12 L1030,50 L1140,50 L1140,35 L1160,35 L1160,50 L1260,50 L1260,25 L1280,25 L1280,50 L1380,50 L1380,40 L1400,40 L1400,50 L1440,50 L1440,80 Z" fill="#6FA8DC"/></svg>
+
+  <div class="anim city-ep">EP 05</div>
+  <div class="anim city-name">AURANGABAD</div>
+  <div class="anim city-subtitle">The Smart Industrial City</div>
+  <div class="anim city-question">"What if your city came with infrastructure pre-installed?"</div>
+  <div class="anim grid-4">
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Central Topic</div>
+      <div class="card-body"><strong>Upcoming industrial smart city.</strong> AURIC as India's first greenfield plug-and-play industrial city. Buy land, fibre optics, gas, and water are already connected. Heritage meets future.</div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Structure</div>
+      <div class="card-body" style="font-size:12px;line-height:1.7;">
+        <strong>HOOK</strong> — Juxtapose ancient Ajanta-Ellora caves with automated factory floors<br>
+        <strong>ACT 1</strong> — Plug-and-play: buy land, fibre optics and water are pre-connected<br>
+        <strong>ACT 2</strong> — The modern factory worker: AC factory, not a dusty mill<br>
+        <strong>ACT 3</strong> — Heritage vs future: tourism and industry in the same postcode<br>
+        <strong>ACT 4</strong> — India's manufacturing pivot: curated, not chaotic
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Information Needed</div>
+      <div class="card-body"><strong>AURIC land allotment</strong> & investment<br><strong>DMIC corridor</strong> progress data<br><strong>Heritage tourism</strong> vs industrial GDP<br><strong>Factory automation</strong> levels<br><strong>Infrastructure specs</strong> — fibre, gas, water<br><strong>Employment</strong> & workforce data</div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Interviews</div>
+      <div class="card-body"><strong>AURIC City MD</strong><br><strong>DMIC officials</strong><br><strong>New-gen factory operators</strong><br><strong>Maharashtra state reps</strong><br><strong>Heritage conservationists</strong><br><strong>Modern factory workers</strong><br><strong>Local residents</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 8: BHUBANESWAR ==================== -->
+<div class="slide" data-slide="7">
+  <svg class="skyline" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,80 L0,50 L40,50 L40,35 L60,35 L60,50 L140,50 L140,22 L160,22 L160,50 L240,50 L240,40 L260,40 L260,50 L360,50 L360,15 L375,15 L375,10 L390,10 L390,50 L480,50 L480,30 L500,30 L500,50 L600,50 L600,25 L620,25 L620,50 L720,50 L720,18 L735,18 L735,8 L750,8 L750,50 L860,50 L860,35 L880,35 L880,50 L960,50 L960,42 L980,42 L980,50 L1080,50 L1080,20 L1100,20 L1100,50 L1200,50 L1200,28 L1220,28 L1220,50 L1320,50 L1320,38 L1340,38 L1340,50 L1440,50 L1440,80 Z" fill="#6FA8DC"/></svg>
+
+  <div class="anim city-ep">EP 06</div>
+  <div class="anim city-name">BHUBANESWAR</div>
+  <div class="anim city-subtitle">Building a Sports Capital</div>
+  <div class="anim city-question">"Can one strategic bet change a city's entire destiny?"</div>
+  <div class="anim grid-4">
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Central Topic</div>
+      <div class="card-body"><strong>City branding as governance strategy.</strong> A Tier-2 temple town that bet on sports infrastructure while others chased IT parks. Now hosts World Cups and has Asia's best sports infrastructure.</div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Structure</div>
+      <div class="card-body" style="font-size:12px;line-height:1.7;">
+        <strong>HOOK</strong> — Kalinga Stadium on a World Cup night; 20,000 people in a Tier-2 city<br>
+        <strong>ACT 1</strong> — The bet: why Odisha chose stadiums when everyone else chased IT parks<br>
+        <strong>ACT 2</strong> — World Cup city: hockey legacy, branding payoff, global attention<br>
+        <strong>ACT 3</strong> — The heat hack: redesigning bus stops, parks & buildings for 45°C summers<br>
+        <strong>ACT 4</strong> — How a city changes its destiny by picking one thing and doing it perfectly
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Information Needed</div>
+      <div class="card-body"><strong>Sports infra investment</strong> data<br><strong>Smart City Mission</strong> spend<br><strong>Hockey World Cup</strong> economic impact<br><strong>Heat Action Plan</strong> specs<br><strong>City GDP growth</strong> trajectory<br><strong>Tourism & branding</strong> ROI</div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-label">Interviews</div>
+      <div class="card-body"><strong>BMC Commissioner</strong><br><strong>Sports Authority officials</strong><br><strong>Hockey India representatives</strong><br><strong>Urban planners</strong><br><strong>Athletes & local youth</strong><br><strong>Odisha state officials</strong><br><strong>Temple town residents</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 9: THE ASK ==================== -->
+<div class="slide" data-slide="8">
+  <svg class="skyline" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,80 L0,50 L40,50 L40,30 L55,30 L55,50 L80,50 L80,20 L100,20 L100,50 L200,50 L200,15 L215,15 L215,10 L230,10 L230,50 L340,50 L340,25 L360,25 L360,50 L460,50 L460,18 L475,18 L475,12 L490,12 L490,50 L600,50 L600,35 L620,35 L620,50 L720,50 L720,22 L735,22 L735,8 L750,8 L750,50 L880,50 L880,30 L900,30 L900,50 L1000,50 L1000,20 L1015,20 L1015,15 L1030,15 L1030,50 L1140,50 L1140,38 L1160,38 L1160,50 L1280,50 L1280,25 L1300,25 L1300,50 L1440,50 L1440,80 Z" fill="#6FA8DC"/></svg>
+
+  <div class="anim tag">The Partnership</div>
+  <div class="anim title-lg" style="margin-bottom: 6px;">What We'd Love<br>from <span class="blue">Janaagraha</span></div>
+  <div class="anim divider"></div>
+  <div class="anim">
+    <div class="ask-item">
+      <div class="ask-num">01</div>
+      <div class="ask-content">
+        <h3>Framework Access</h3>
+        <p>Permission to reference the City-Systems framework (UPD, UCR, ELPR, TAP) as the show's analytical lens — credited on screen</p>
+      </div>
+    </div>
+    <div class="ask-item">
+      <div class="ask-num">02</div>
+      <div class="ask-content">
+        <h3>Data & Research</h3>
+        <p>Access to ASICS city-level data and CityFinance.in metrics for the six featured cities — to ground each episode in evidence</p>
+      </div>
+    </div>
+    <div class="ask-item">
+      <div class="ask-num">03</div>
+      <div class="ask-content">
+        <h3>Expert Introductions (If Any)</h3>
+        <p>Warm connections to mayors, ULB officials, and governance practitioners in the featured cities</p>
+      </div>
+    </div>
+    <div class="ask-item">
+      <div class="ask-num">04</div>
+      <div class="ask-content">
+        <h3>Knowledge Partner Credit</h3>
+        <p>Janaagraha credited as the knowledge partner — bringing institutional credibility to every episode</p>
+      </div>
+    </div>
+  </div>
+  <div class="anim body-text" style="font-style:italic; color: var(--accent); font-size: 15px; margin-top: 8px;">
+    In return: the most powerful amplifier Janaagraha's ideas have ever had — governance literacy delivered through stories millions of people actually want to watch.
+  </div>
+</div>
+
+</div>
+
+<!-- Navigation -->
+<div class="nav" id="nav"></div>
+<div class="slide-counter" id="counter">01 / 09</div>
+<div class="key-hint">← → to navigate</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const nav = document.getElementById('nav');
+const counter = document.getElementById('counter');
+let current = 0;
+slides.forEach((_, i) => {
+  const dot = document.createElement('div');
+  dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+  dot.onclick = () => goTo(i);
+  nav.appendChild(dot);
+});
+function goTo(n) {
+  if (n < 0 || n >= slides.length) return;
+  slides[current].classList.remove('active');
+  nav.children[current].classList.remove('active');
+  current = n;
+  slides[current].classList.add('active');
+  nav.children[current].classList.add('active');
+  counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+});
+let touchStartX = 0;
+document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+document.addEventListener('touchend', e => {
+  const diff = touchStartX - e.changedTouches[0].screenX;
+  if (Math.abs(diff) > 50) { diff > 0 ? goTo(current + 1) : goTo(current - 1); }
+});
+</script>
+</body>
+</html>
